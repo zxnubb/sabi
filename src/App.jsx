@@ -183,21 +183,25 @@ export default function App() {
       {/* 1. Envelope */}
       {phase === "won" && step === "mail" && (
         <div className={overlay + " flex-col"} onClick={openMail}>
-          <div className={opened ? "" : "animate-bounce"}>
+          <div className={opened ? "" : "wiggle"}>
             <div className="relative w-72 h-48 pop" style={{ perspective: 800 }}>
-              <div className="absolute inset-0 bg-rose-300 rounded-lg shadow-2xl" />
-              <div className="env-letter absolute left-4 right-4 top-3 h-36 bg-white rounded shadow flex items-center justify-center"
-                style={{ transform: opened ? "translateY(-70px)" : "none" }}>
+              <div className="absolute inset-0 bg-rose-300 rounded-lg shadow-2xl" style={{ zIndex: 1 }} />
+              <div className={"flap absolute top-0 left-0 w-full h-28 bg-rose-500 " + (opened ? "flap-open" : "")} style={{ zIndex: 6 }} />
+              <div className="env-letter absolute left-4 right-4 top-3 h-36 bg-white rounded shadow-lg flex flex-col items-center justify-center gap-1"
+                style={{ zIndex: 3, transform: opened ? "translateY(-115px) scale(1.05)" : "none" }}>
                 <Heart size={30} color="#fda4af" />
+                <span className="ds text-xl text-rose-400">For you</span>
               </div>
               <div className="absolute inset-0 bg-rose-400 rounded-lg"
-                style={{ clipPath: "polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)", opacity: 0.95 }} />
-              <div className={"env-flap absolute top-0 left-0 w-full h-28 bg-rose-500 " + (opened ? "env-open" : "")}
-                style={{ zIndex: opened ? 0 : 5 }} />
-              {!opened && <Heart size={36} color="#fff" className="absolute left-1/2 top-16 -translate-x-1/2 z-10 drop-shadow" />}
+                style={{ zIndex: 4, clipPath: "polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)" }} />
+              {!opened && <Heart size={36} color="#fff" className="absolute left-1/2 top-16 -translate-x-1/2 drop-shadow" style={{ zIndex: 7 }} />}
+              {opened && ["💖", "✨", "💕", "💗", "✨", "💖", "💕", "✨", "💗", "💖"].map((e, i) => (
+                <span key={i} className="sp text-2xl"
+                  style={{ "--dx": Math.cos(i * 0.628) * 150 + "px", "--dy": Math.sin(i * 0.628) * 130 - 40 + "px", animationDelay: 0.5 + i * 0.05 + "s", opacity: 0 }}>{e}</span>
+              ))}
             </div>
           </div>
-          <p className="ds text-3xl text-white mt-8">{opened ? "Opening..." : "A letter for you ♡ tap to open"}</p>
+          <p className="ds text-3xl text-white mt-10">{opened ? "Opening..." : "A letter for you ♡ tap to open"}</p>
         </div>
       )}
 
